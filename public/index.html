@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101322"><title>MNB — мессенджер</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <section id="auth" class="auth-card">
+      <div class="brand"><div class="brand-mark">M</div><span>MNB</span></div>
+      <p class="eyebrow">ТВОЁ ОБЩЕНИЕ — В ОДНОМ МЕСТЕ</p>
+      <h1 id="authTitle">Добро пожаловать</h1><p class="muted" id="authHint">Войди, чтобы продолжить общение.</p>
+      <form id="authForm">
+        <label>Имя пользователя<input id="username" autocomplete="username" minlength="3" maxlength="20" placeholder="Например, alex_01" required></label>
+        <label>Пароль<input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="Минимум 6 символов" required></label>
+        <p id="authError" class="error" aria-live="polite"></p>
+        <button class="primary" id="authSubmit">Войти в MNB <span>→</span></button>
+      </form>
+      <button class="switch" id="switchAuth">Нет аккаунта? <b>Создать</b></button>
+      <p class="legal">Создавая аккаунт, ты соглашаешься соблюдать правила общения.</p>
+    </section>
+
+    <section id="messenger" class="app hidden">
+      <aside class="sidebar">
+        <div class="side-brand"><div class="brand-mark">M</div><div><b>MNB</b><small>MESSENGER</small></div></div>
+        <div class="profile"><div class="avatar" id="myAvatar">M</div><div class="profile-info"><b id="myName">Пользователь</b><small><i class="online-dot"></i> В сети</small></div><button id="logout" class="icon-btn" title="Выйти">↗</button></div>
+        <div class="side-label">РАЗГОВОРЫ</div>
+        <button class="room active"><span class="room-icon">✦</span><span><b>Общий чат</b><small>Главная комната</small></span><span class="room-arrow">›</span></button>
+        <div class="side-note"><span>💬</span><b>Общайся свободно</b><p>Твои сообщения сохраняются, чтобы ты мог вернуться к разговору позже.</p></div>
+        <div class="side-bottom"><span class="online-dot"></span> Сервис работает</div>
+      </aside>
+      <section class="chat">
+        <header class="chat-header"><div><div class="chat-title">Общий чат <span class="verified">✓</span></div><div class="muted small"><span class="online-dot"></span> Сообщения в реальном времени</div></div><div class="header-tag">MNB SPACE</div></header>
+        <div class="welcome"><div class="welcome-icon">✦</div><div><b>Добро пожаловать в MNB!</b><p>Поздоровайся и начни разговор 👋</p></div></div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <form id="messageForm" class="composer"><button type="button" class="emoji-btn" id="emojiBtn" title="Эмодзи">☺</button><input id="messageInput" maxlength="1000" placeholder="Написать сообщение..." autocomplete="off"><button class="send-btn" aria-label="Отправить">➤</button></form>
+        <div class="composer-hint">Enter — отправить <span>•</span> Будь вежлив и уважай других</div>
+      </section>
+    </section>
+  </main>
+  <script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
